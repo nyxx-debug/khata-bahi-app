@@ -1,0 +1,2765 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apna Vyapar Pro — Digital Khata, Sales & Wholesale Stock</title>
+    <style>
+        :root {
+            --navy: #0f172a;
+            --indigo: #1e3a8a;
+            --teal: #0d9488;
+            --teal-dark: #0f766e;
+            --blue: #2563eb;
+            --blue-bg: #eff6ff;
+            --green: #059669;
+            --green-bg: #ecfdf5;
+            --red: #dc2626;
+            --red-bg: #fef2f2;
+            --amber: #d97706;
+            --amber-bg: #fffbeb;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --card-alt: #f8fafc;
+            --text: #0f172a;
+            --text-secondary: #334155;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --input-bg: #ffffff;
+            --tab-bar-bg: #e2e8f0;
+            --shadow: 0 4px 18px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+            --shadow-lg: 0 20px 45px -10px rgba(15, 23, 42, 0.25);
+        }
+
+        body[data-theme="dark"] {
+            --navy: #f8fafc;
+            --indigo: #60a5fa;
+            --teal: #2dd4bf;
+            --teal-dark: #14b8a6;
+            --blue: #60a5fa;
+            --blue-bg: rgba(37, 99, 235, 0.16);
+            --green: #34d399;
+            --green-bg: rgba(16, 185, 129, 0.16);
+            --red: #f87171;
+            --red-bg: rgba(239, 68, 68, 0.16);
+            --amber: #fbbf24;
+            --amber-bg: rgba(245, 158, 11, 0.16);
+            --bg: #0b1120;
+            --card: #131c31;
+            --card-alt: #1a253c;
+            --text: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --muted: #94a3b8;
+            --border: #24324d;
+            --input-bg: #0f172a;
+            --tab-bar-bg: #1a253c;
+            --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+            --shadow-lg: 0 24px 50px rgba(0, 0, 0, 0.6);
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            padding-bottom: 85px;
+            transition: background-color 0.28s ease, color 0.28s ease;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatPulse {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-4px);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+            }
+
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .anim-enter {
+            animation: fadeSlideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        /* ==================== TOAST & SIMULATED SMS BANNER ==================== */
+        #toastBox {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #0f172a;
+            color: #fff;
+            padding: 11px 18px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            z-index: 250;
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            max-width: 92vw;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+        }
+
+        #toastBox.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        #smsBanner {
+            position: fixed;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-140px);
+            width: 92%;
+            max-width: 410px;
+            background: #0f172a;
+            color: #fff;
+            padding: 13px 16px;
+            border-radius: 14px;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+            border-left: 4px solid #2dd4bf;
+            z-index: 260;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #smsBanner.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ==================== AUTH SCREEN ==================== */
+        .auth-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: radial-gradient(circle at top right, #1e3a8a 0%, #0f172a 55%, #042f2e 100%);
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 420px;
+            background: #ffffff;
+            color: #0f172a;
+            border-radius: 22px;
+            padding: 26px 22px;
+            box-shadow: var(--shadow-lg);
+            animation: fadeSlideUp 0.4s ease;
+        }
+
+        .brand-badge {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #1e3a8a, #0d9488);
+            color: #fff;
+            font-size: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px auto;
+            box-shadow: 0 10px 20px rgba(13, 148, 136, 0.3);
+            animation: floatPulse 3s ease-in-out infinite;
+        }
+
+        .auth-card h1 {
+            margin: 0 0 4px 0;
+            text-align: center;
+            font-size: 21px;
+            color: #0f172a;
+        }
+
+        .auth-card p.subtitle {
+            margin: 0 0 16px 0;
+            text-align: center;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .auth-mode-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 12px;
+            margin-bottom: 18px;
+        }
+
+        .auth-mode-btn {
+            border: none;
+            padding: 9px;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 13px;
+            background: transparent;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .auth-mode-btn.active {
+            background: #ffffff;
+            color: #1e3a8a;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+        }
+
+        .auth-card label {
+            color: #334155;
+        }
+
+        .auth-card input {
+            background: #ffffff;
+            color: #0f172a;
+            border-color: #cbd5e1;
+        }
+
+        .phone-row {
+            display: flex;
+            align-items: center;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            background: #fff;
+            overflow: hidden;
+            margin-top: 4px;
+            margin-bottom: 12px;
+        }
+
+        .phone-row:focus-within {
+            border-color: #0d9488;
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
+        }
+
+        .phone-prefix {
+            padding: 11px 12px;
+            background: #f1f5f9;
+            color: #334155;
+            font-weight: 700;
+            font-size: 14px;
+            border-right: 1px solid #cbd5e1;
+        }
+
+        .phone-row input {
+            border: none;
+            margin: 0;
+            border-radius: 0;
+            box-shadow: none !important;
+        }
+
+        .otp-boxes {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 10px 0 14px 0;
+        }
+
+        .otp-digit {
+            text-align: center;
+            font-size: 22px;
+            font-weight: 800;
+            padding: 12px 4px;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            margin: 0;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+
+        .otp-digit:focus {
+            border-color: #0d9488;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16);
+        }
+
+        .saved-acc-chip {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 9px 12px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            margin-bottom: 7px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .saved-acc-chip:hover {
+            border-color: #0d9488;
+            background: #f0fdfa;
+        }
+
+        .step-dots {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .step-dot {
+            width: 24px;
+            height: 5px;
+            border-radius: 4px;
+            background: #e2e8f0;
+            transition: background 0.25s;
+        }
+
+        .step-dot.active {
+            background: #0d9488;
+        }
+
+        .backup-notice-box {
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            color: #92400e;
+            padding: 11px 12px;
+            border-radius: 11px;
+            font-size: 12.5px;
+            margin-bottom: 14px;
+            line-height: 1.45;
+        }
+
+        /* ==================== HEADER & PROFILE BUTTON ==================== */
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0f766e 100%);
+            color: #fff;
+            padding: 13px 16px;
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
+        }
+
+        .header-inner {
+            max-width: 700px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .shop-meta h1 {
+            margin: 0;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .shop-meta span {
+            font-size: 12px;
+            color: #cbd5e1;
+            display: inline-block;
+            margin-top: 2px;
+        }
+
+        .profile-pill-btn {
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            backdrop-filter: blur(6px);
+            transition: transform 0.15s, background 0.2s;
+        }
+
+        .profile-pill-btn:hover {
+            background: rgba(255, 255, 255, 0.26);
+            transform: translateY(-1px);
+        }
+
+        .avatar-circle {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #2dd4bf;
+            color: #0f172a;
+            font-weight: 800;
+            font-size: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ==================== SLIDE-OVER PROFILE DRAWER ==================== */
+        .drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(3px);
+            z-index: 90;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .profile-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 88%;
+            max-width: 365px;
+            background: var(--card);
+            color: var(--text);
+            z-index: 100;
+            box-shadow: -10px 0 35px rgba(0, 0, 0, 0.28);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            animation: slideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .drawer-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+            color: #fff;
+            padding: 20px 18px;
+        }
+
+        .drawer-body {
+            padding: 16px;
+            flex: 1;
+        }
+
+        .drawer-section-title {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--muted);
+            margin: 14px 0 8px 0;
+        }
+
+        .drawer-item {
+            width: 100%;
+            background: var(--card-alt);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 12px 13px;
+            border-radius: 11px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: left;
+            transition: border-color 0.2s, transform 0.1s;
+        }
+
+        .drawer-item:hover {
+            border-color: var(--teal);
+        }
+
+        .drawer-item:active {
+            transform: scale(0.99);
+        }
+
+        .theme-switch {
+            display: flex;
+            background: var(--tab-bar-bg);
+            padding: 3px;
+            border-radius: 9px;
+            gap: 4px;
+        }
+
+        .theme-opt {
+            border: none;
+            padding: 5px 10px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            background: transparent;
+            color: var(--muted);
+        }
+
+        .theme-opt.active {
+            background: var(--card);
+            color: var(--text);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ==================== CONTAINER, KPIS & TABS ==================== */
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 14px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        @media (min-width: 540px) {
+            .summary-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .kpi {
+            background: var(--card);
+            padding: 12px 10px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+
+        .kpi:hover {
+            transform: translateY(-2px);
+        }
+
+        .kpi::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3.5px;
+        }
+
+        .kpi-blue::before {
+            background: var(--blue);
+        }
+
+        .kpi-green::before {
+            background: var(--green);
+        }
+
+        .kpi-red::before {
+            background: var(--red);
+        }
+
+        .kpi-amber::before {
+            background: var(--amber);
+        }
+
+        .kpi small {
+            display: block;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .kpi strong {
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .text-red {
+            color: var(--red);
+        }
+
+        .text-green {
+            color: var(--green);
+        }
+
+        .text-blue {
+            color: var(--blue);
+        }
+
+        .text-amber {
+            color: var(--amber);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 14px;
+            background: var(--tab-bar-bg);
+            padding: 5px;
+            border-radius: 13px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-btn {
+            flex: 1;
+            min-width: max-content;
+            border: none;
+            padding: 9px 12px;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 13px;
+            background: transparent;
+            color: var(--muted);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn.active {
+            background: var(--card);
+            color: var(--indigo);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        }
+
+        /* ==================== CARDS, INPUTS & BUTTONS ==================== */
+        .card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 16px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            margin-bottom: 12px;
+            animation: fadeSlideUp 0.25s ease;
+        }
+
+        .row-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            display: block;
+            font-weight: 600;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-size: 14px;
+            margin-top: 4px;
+            margin-bottom: 11px;
+            background: var(--input-bg);
+            color: var(--text);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--teal);
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+        }
+
+        .amount-big {
+            font-size: 21px;
+            font-weight: 800;
+            padding: 12px 14px;
+        }
+
+        .mode-selector {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 6px 0 13px 0;
+        }
+
+        .mode-btn {
+            padding: 11px 6px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+            background: var(--card-alt);
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            text-align: center;
+            color: var(--muted);
+            transition: all 0.18s ease;
+        }
+
+        .mode-btn.active-cash {
+            background: var(--green-bg);
+            border-color: var(--green);
+            color: var(--green);
+        }
+
+        .mode-btn.active-upi {
+            background: var(--blue-bg);
+            border-color: var(--blue);
+            color: var(--blue);
+        }
+
+        .mode-btn.active-credit {
+            background: var(--red-bg);
+            border-color: var(--red);
+            color: var(--red);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn {
+            border: none;
+            padding: 11px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 13.5px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: transform 0.12s, opacity 0.2s;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 100%);
+            color: #fff;
+            width: 100%;
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+        }
+
+        .btn-red {
+            background: #dc2626;
+            color: #fff;
+            flex: 1;
+        }
+
+        .btn-green {
+            background: #059669;
+            color: #fff;
+            flex: 1;
+        }
+
+        .btn-outline {
+            background: var(--card-alt);
+            border: 1.5px solid var(--border);
+            color: var(--text);
+        }
+
+        .list-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px;
+            background: var(--card);
+            border-radius: 13px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            margin-bottom: 9px;
+            cursor: pointer;
+            transition: transform 0.15s, border-color 0.2s;
+        }
+
+        .list-card:hover {
+            border-color: var(--teal);
+            transform: translateY(-1px);
+        }
+
+        .badge {
+            padding: 4px 9px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        .badge-red {
+            background: var(--red-bg);
+            color: var(--red);
+        }
+
+        .badge-green {
+            background: var(--green-bg);
+            color: var(--green);
+        }
+
+        .badge-blue {
+            background: var(--blue-bg);
+            color: var(--blue);
+        }
+
+        .badge-amber {
+            background: var(--amber-bg);
+            color: var(--amber);
+        }
+
+        .tx-row {
+            border-bottom: 1px solid var(--border);
+            padding: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .tx-row:last-child {
+            border-bottom: none;
+        }
+
+        .pill-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 12px;
+            font-size: 12px;
+        }
+
+        .pill {
+            background: var(--card);
+            border: 1.5px solid var(--border);
+            color: var(--text);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+
+        .pill.active-filter {
+            background: var(--indigo);
+            color: #ffffff;
+            border-color: var(--indigo);
+        }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(4px);
+            z-index: 150;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 620px;
+            max-height: 88vh;
+            background: var(--card);
+            color: var(--text);
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            animation: fadeSlideUp 0.25s ease;
+        }
+
+        .confirm-modal-box {
+            width: 100%;
+            max-width: 400px;
+            background: var(--card);
+            color: var(--text);
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
+            padding: 22px 20px;
+            animation: fadeSlideUp 0.22s ease;
+        }
+
+        .modal-head {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-body {
+            padding: 14px 16px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="toastBox"></div>
+    <div id="smsBanner">
+        <div>
+            <div style="font-size:11px;color:#2dd4bf;font-weight:700;" id="smsBannerTitle">📩 VERIFICATION OTP</div>
+            <div style="font-size:13px;margin-top:2px;" id="smsBannerText">Your OTP is <strong>0000</strong></div>
+        </div>
+        <button onclick="hideSmsBanner()"
+            style="background:transparent;border:none;color:#94a3b8;font-size:16px;cursor:pointer;">✕</button>
+    </div>
+
+    <!-- ==================== CUSTOM CONFIRMATION DIALOG ==================== -->
+    <div id="confirmModal" class="modal-overlay hidden" onclick="if(event.target===this) closeConfirmModal()">
+        <div class="confirm-modal-box">
+            <div style="font-size:28px;margin-bottom:8px;" id="confirmIcon">⚠️</div>
+            <h3 style="margin:0 0 8px 0;font-size:18px;" id="confirmTitle">Confirm Action</h3>
+            <p style="margin:0 0 18px 0;font-size:13.5px;color:var(--text-secondary);line-height:1.5;"
+                id="confirmMessage"></p>
+            <div style="display:flex;gap:10px;">
+                <button type="button" class="btn btn-outline" style="flex:1;"
+                    onclick="closeConfirmModal()">Cancel</button>
+                <button type="button" class="btn" id="confirmActionBtn" style="flex:1;color:#fff;"
+                    onclick="executeConfirmCallback()">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 1. SIGN UP / SIGN IN AUTH PANEL ==================== -->
+    <div id="authScreen" class="auth-wrapper">
+        <div class="auth-card">
+            <div class="brand-badge">📒</div>
+            <h1>Apna Vyapar Digital Khata</h1>
+            <p class="subtitle">Multi-user register for daily sales, retail & wholesale</p>
+
+            <!-- 300-Day Backup Notice Banner (Shown after Erase Data or when a 300-day backup exists) -->
+            <div id="backup300Notice" class="backup-notice-box hidden"></div>
+
+            <div class="auth-mode-tabs">
+                <button type="button" class="auth-mode-btn active" id="tabSignInBtn"
+                    onclick="switchAuthMode('signin')">Sign In</button>
+                <button type="button" class="auth-mode-btn" id="tabSignUpBtn" onclick="switchAuthMode('signup')">Sign Up
+                    (New)</button>
+            </div>
+
+            <!-- SIGN IN FLOW -->
+            <div id="signInFlow">
+                <div id="savedAccountsBox" class="hidden" style="margin-bottom:14px;">
+                    <label style="margin-bottom:6px;">Saved Accounts on This Device (Tap to Sign In)</label>
+                    <div id="savedAccountsList"></div>
+                </div>
+
+                <div id="siStepPhone">
+                    <label>Registered Mobile Number *</label>
+                    <div class="phone-row">
+                        <span class="phone-prefix">+91</span>
+                        <input type="tel" id="siPhone" maxlength="10" inputmode="numeric"
+                            placeholder="Enter 10-digit mobile number" />
+                    </div>
+                    <button class="btn btn-primary" onclick="startSignIn()">Continue →</button>
+                </div>
+
+                <div id="siStepPin" class="hidden anim-enter">
+                    <div
+                        style="background:#f1f5f9;padding:10px 12px;border-radius:10px;margin-bottom:12px;font-size:13px;">
+                        Signing in to <strong id="siShopPreview"></strong> (+91 <span id="siPhonePreview"></span>)
+                    </div>
+                    <label>Enter 4-Digit Security PIN</label>
+                    <input type="password" id="siPinInput" maxlength="4" inputmode="numeric" placeholder="••••"
+                        style="text-align:center;font-size:20px;letter-spacing:8px;font-weight:800;" />
+                    <button class="btn btn-primary" onclick="verifySignInPin()">Unlock Register →</button>
+                    <div style="display:flex;justify-content:space-between;margin-top:10px;">
+                        <button type="button" class="btn btn-outline" style="padding:7px 10px;font-size:12px;"
+                            onclick="resetSignIn()">← Change Number</button>
+                        <button type="button" class="btn btn-outline"
+                            style="padding:7px 10px;font-size:12px;color:#0f766e;" onclick="switchSignInToOtp()">Login
+                            with OTP instead</button>
+                    </div>
+                </div>
+
+                <div id="siStepOtp" class="hidden anim-enter">
+                    <div style="font-size:13px;color:#334155;margin-bottom:6px;">
+                        Enter the 4-digit OTP for <strong>+91 <span id="siOtpPhoneText"></span></strong>
+                    </div>
+                    <div class="otp-boxes" id="siOtpGroup">
+                        <input type="tel" maxlength="1" inputmode="numeric" class="otp-digit"
+                            oninput="handleOtpInput(this, 'si', 0)" onkeydown="handleOtpKey(event, this, 'si', 0)" />
+                        <input type="tel" maxlength="1" inputmode="numeric" class="otp-digit"
+                            oninput="handleOtpInput(this, 'si', 1)" onkeydown="handleOtpKey(event, this, 'si', 1)" />
+                        <input type="tel" maxlength="1" inputmode="numeric" class="otp-digit"
+                            oninput="handleOtpInput(this, 'si', 2)" onkeydown="handleOtpKey(event, this, 'si', 2)" />
+                        <input type="tel" maxlength="1" inputmode="numeric" class="otp-digit"
+                            oninput="handleOtpInput(this, 'si', 3)" onkeydown="handleOtpKey(event, this, 'si', 3)" />
+                    </div>
+                    <button class="btn btn-primary" onclick="verifySignInOtp()">Verify OTP & Open Register →</button>
+                    <div style="display:flex;justify-content:space-between;margin-top:10px;">
+                        <button type="button" class="btn btn-outline" style="padding:7px 10px;font-size:12px;"
+                            onclick="resetSignIn()">← Back</button>
+                        <button type="button" class="btn btn-outline" style="padding:7px 10px;font-size:12px;"
+                            onclick="resendOtp('si')">Resend OTP</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIGN UP FLOW -->
+            <div id="signUpFlow" class="hidden">
+                <div class="step-dots">
+                    <div class="step-dot active" id="suDot1"></div>
+                    <div class="step-dot" id="suDot2"></div>
+                    <div class="step-dot" id="suDot3"></div>
+                </div>
+
+                <div id="suStep1" class="anim-enter">
+                    <label>Shop / Business Name *</label>
+                    <input type="text" id="suShopName" placeholder="e.g. Kushwaha General & Thermocol Store" />
+
+                    <label>Valid 10-Digit Mobile Number *</label>
+                    <div class="phone-row">
+                        <span class="phone-prefix">+91</span>
+                        <input type="tel" id="suPhone" maxlength="10" inputmode="numeric"
+                            placeholder="Starts with 6, 7, 8, or 9" />
+                    </div>
+
+                    <button class="btn btn-primary" onclick="confirmBeforeSignUpOtp()">Send OTP →</button>
+                </div>
+
+                <div id="suStep2" class="hidden anim-enter">
+                    <div style="font-size:13px;color:#334155;margin-bottom:6px;">
+                        Verify mobile <strong>+91 <span id="suOtpPhoneDisplay"></span></strong> with the 4-digit OTP:
+                    </div>
+                    <div class="otp-boxes" id="suOtpGroup">
+                        <input type="tel" maxlength="1" inputmode="numeric" class="otp-digit"
+                            oninput="handleOtpInput(this, 'su', 0)" onkeydown="handleOtpKey(event, this, 'su', 0)" />
+                        <input type="tel" maxlength="1" inputmode="numeric" class="otp-digit"
+                            oninput="handleOtpInput(this, 'su', 1)" onkeydown="handleOtpKey(event, this, 'su', 1)" />
+                        <input type="tel" maxlength="1" inputmode="numeric" class="otp-digit"
+                            oninput="handleOtpInput(this, 'su', 2)" onkeydown="handleOtpKey(event, this, 'su', 2)" />
+                        <input type="tel" maxlength="1" inputmode="numeric" class="otp-digit"
+                            oninput="handleOtpInput(this, 'su', 3)" onkeydown="handleOtpKey(event, this, 'su', 3)" />
+                    </div>
+                    <button class="btn btn-primary" onclick="verifySignUpOtp()">Verify OTP →</button>
+                    <div style="display:flex;justify-content:space-between;margin-top:10px;">
+                        <button type="button" class="btn btn-outline" style="padding:7px 10px;font-size:12px;"
+                            onclick="goSignUpStep(1)">← Wrong Number? Edit</button>
+                        <button type="button" class="btn btn-outline" style="padding:7px 10px;font-size:12px;"
+                            onclick="resendOtp('su')">Resend OTP</button>
+                    </div>
+                </div>
+
+                <div id="suStep3" class="hidden anim-enter">
+                    <div
+                        style="background:#ecfdf5;color:#065f46;padding:10px 12px;border-radius:10px;font-size:12.5px;font-weight:600;margin-bottom:12px;">
+                        ✅ Mobile Verified! Set a 4-digit PIN for quick lock, or skip for now.
+                    </div>
+                    <label>Create 4-Digit PIN (Optional)</label>
+                    <input type="password" id="suPin" maxlength="4" inputmode="numeric" placeholder="e.g. 1234"
+                        style="text-align:center;font-size:20px;letter-spacing:8px;font-weight:800;" />
+
+                    <button class="btn btn-primary" style="margin-bottom:8px;" onclick="finishSignUp(false)">Save PIN &
+                        Open Register →</button>
+                    <button type="button" class="btn btn-outline" style="width:100%;" onclick="finishSignUp(true)">Skip
+                        PIN for Now →</button>
+                </div>
+            </div>
+
+            <!-- 300-Day Backup Recovery Link -->
+            <div id="recoverVaultSection" class="hidden"
+                style="margin-top:16px;padding-top:12px;border-top:1px dashed #e2e8f0;text-align:center;">
+                <button type="button" class="btn btn-outline" style="width:100%;font-size:12px;color:#0f766e;"
+                    onclick="openRecoverVaultModal()">
+                    ♻️ Recover Erased Data (300-Day Backup Vault)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 300-DAY BACKUP RECOVERY MODAL ==================== -->
+    <div id="recoverModal" class="modal-overlay hidden" onclick="if(event.target===this) closeRecoverVaultModal()">
+        <div class="modal-box" style="max-width:460px;">
+            <div class="modal-head">
+                <h3 style="margin:0;font-size:16px;">♻️ 300-Day Backup Vault</h3>
+                <button onclick="closeRecoverVaultModal()" class="btn btn-outline" style="padding:5px 10px;">✕</button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size:12.5px;color:var(--muted);margin-top:0;">
+                    When you erase data from the app, a safety backup copy is kept here for <strong>300 days</strong>
+                    before automatic permanent deletion.
+                </p>
+                <div id="vaultArchiveList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 2. MAIN INTERFACE ==================== -->
+    <div id="mainApp" class="hidden">
+        <header>
+            <div class="header-inner">
+                <div class="shop-meta">
+                    <h1 id="shopTitleHeader">📒 Apna Vyapar</h1>
+                    <span id="shopPhoneHeader">📞 +91 0000000000</span>
+                </div>
+                <button class="profile-pill-btn" onclick="openProfileDrawer()">
+                    <span class="avatar-circle" id="headerAvatarLetter">S</span>
+                    <span>Profile</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="container">
+            <!-- Top 4 Live KPIs -->
+            <div class="summary-grid">
+                <div class="kpi kpi-blue"><small>Selected Day Sales</small><strong class="text-blue"
+                        id="kpiDaySales">₹0</strong></div>
+                <div class="kpi kpi-green"><small>Cash + UPI Received</small><strong class="text-green"
+                        id="kpiDayCashUpi">₹0</strong></div>
+                <div class="kpi kpi-red"><small>Retail Dues (Baki)</small><strong class="text-red"
+                        id="kpiRetailBaki">₹0</strong></div>
+                <div class="kpi kpi-amber"><small>Wholesale Dues (Baki)</small><strong class="text-amber"
+                        id="kpiWholesaleBaki">₹0</strong></div>
+            </div>
+
+            <!-- 5 Navigation Tabs -->
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('sales', this)">Daily Sales</button>
+                <button class="tab-btn" onclick="switchTab('retail', this)">Retail Khata</button>
+                <button class="tab-btn" onclick="switchTab('wholesale', this)">Wholesale Khata</button>
+                <button class="tab-btn" onclick="switchTab('wstock', this)">Wholesale Stock</button>
+                <button class="tab-btn" onclick="switchTab('report', this)">Daily Report</button>
+            </div>
+
+            <!-- TAB 1: DAILY SALES -->
+            <div id="tab-sales">
+                <div class="card">
+                    <div class="row-between" style="margin-bottom:10px;">
+                        <h3 style="margin:0;font-size:15px;">➕ Quick Daily Sale Entry</h3>
+                        <input type="date" id="salesDateFilter"
+                            style="width:auto;margin:0;padding:6px 9px;font-size:12px;" onchange="renderDailySales()" />
+                    </div>
+
+                    <label>Sale Amount (₹) *</label>
+                    <input type="number" id="dsAmount" class="amount-big" placeholder="e.g. 500" step="any" />
+
+                    <label>Payment Type *</label>
+                    <div class="mode-selector">
+                        <button type="button" class="mode-btn active-cash" id="btnModeCash"
+                            onclick="selectSaleMode('Cash')">💵 Cash</button>
+                        <button type="button" class="mode-btn" id="btnModeUpi" onclick="selectSaleMode('UPI')">📱
+                            UPI</button>
+                        <button type="button" class="mode-btn" id="btnModeCredit" onclick="selectSaleMode('Credit')">📕
+                            Credit (Udhaar)</button>
+                    </div>
+
+                    <div id="creditCustomerBox" class="hidden">
+                        <label style="color:var(--red);">Retail Customer Name (Auto-adds to Retail Khata) *</label>
+                        <input type="text" id="dsCustomer" list="retailCustDatalist"
+                            placeholder="Type or pick customer name (e.g. Ramesh Ji)" />
+                        <datalist id="retailCustDatalist"></datalist>
+                    </div>
+
+                    <label>Samaan / Item Note (Optional — leave blank if not needed)</label>
+                    <input type="text" id="dsNote" placeholder="Optional: e.g. Grocery, Cold drink..." />
+
+                    <button class="btn btn-primary" onclick="saveDailySale()">Save Sale Entry</button>
+                </div>
+
+                <div class="pill-bar" id="dailySplitBar"></div>
+
+                <div class="card">
+                    <h3 style="margin-top:0;font-size:15px;">Sales Entries (<span id="selectedDateLabel"></span>)</h3>
+                    <div id="dailySalesList"></div>
+                </div>
+            </div>
+
+            <!-- TAB 2: RETAIL KHATA -->
+            <div id="tab-retail" class="hidden">
+                <div id="retailListView">
+                    <div class="card">
+                        <h3 style="margin-top:0;font-size:15px;">Add Retail Member</h3>
+                        <div class="grid-2">
+                            <input type="text" id="newRetailName" placeholder="Member Name (e.g. Ramesh Ji)"
+                                style="margin:0;" />
+                            <input type="tel" id="newRetailPhone" placeholder="Mobile Number (optional)"
+                                style="margin:0;" />
+                        </div>
+                        <button class="btn btn-primary" style="margin-top:10px;" onclick="addParty('retail')">+ Add
+                            Member to Retail Khata</button>
+                    </div>
+                    <input type="text" id="searchRetail" placeholder="🔍 Search retail member..."
+                        oninput="renderPartyList('retail')" />
+                    <div id="retailPartyList"></div>
+                </div>
+                <div id="retailDetailView" class="hidden"></div>
+            </div>
+
+            <!-- TAB 3: WHOLESALE KHATA -->
+            <div id="tab-wholesale" class="hidden">
+                <div id="wholesaleListView">
+                    <div class="card">
+                        <h3 style="margin-top:0;font-size:15px;">Add Wholesale Party / Buyer</h3>
+                        <div class="grid-2">
+                            <input type="text" id="newWholesaleName"
+                                placeholder="Party / Shop Name (e.g. Gupta Traders)" style="margin:0;" />
+                            <input type="tel" id="newWholesalePhone" placeholder="Phone Number (optional)"
+                                style="margin:0;" />
+                        </div>
+                        <button class="btn btn-primary" style="margin-top:10px;" onclick="addParty('wholesale')">+ Add
+                            Wholesale Party</button>
+                    </div>
+                    <input type="text" id="searchWholesale" placeholder="🔍 Search wholesale party..."
+                        oninput="renderPartyList('wholesale')" />
+                    <div id="wholesalePartyList"></div>
+                </div>
+                <div id="wholesaleDetailView" class="hidden"></div>
+            </div>
+
+            <!-- TAB 4: WHOLESALE STOCK -->
+            <div id="tab-wstock" class="hidden">
+                <div class="card">
+                    <h3 style="margin-top:0;font-size:15px;">➕ Add / Update Wholesale Item</h3>
+                    <input type="text" id="wsItemName"
+                        placeholder="Item Name (e.g. Thermocol Plate 12-inch, Dona Packet)" />
+                    <div class="grid-2">
+                        <div>
+                            <label>Unit Type</label>
+                            <input type="text" id="wsItemUnit" placeholder="e.g. Bundles / Boxes / Pcs"
+                                value="Bundles" />
+                        </div>
+                        <div>
+                            <label>Wholesale Rate / Unit (₹)</label>
+                            <input type="number" id="wsItemRate" placeholder="0" step="any" />
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div>
+                            <label>Current Stock Available</label>
+                            <input type="number" id="wsItemStock" placeholder="0" step="any" />
+                        </div>
+                        <div>
+                            <label>Low-Stock Alert Level</label>
+                            <input type="number" id="wsItemMin" value="10" step="any" />
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="saveWholesaleItem()">Save Wholesale Item</button>
+                </div>
+
+                <input type="text" id="searchWsItem" placeholder="🔍 Search wholesale stock..."
+                    oninput="renderWholesaleStock()" />
+                <div id="wholesaleStockList"></div>
+            </div>
+
+            <!-- TAB 5: DAILY REPORT -->
+            <div id="tab-report" class="hidden">
+                <div class="card">
+                    <div class="row-between" style="margin-bottom:10px;">
+                        <h3 style="margin:0;font-size:16px;">📊 End-of-Day Report</h3>
+                        <input type="date" id="reportDateInput"
+                            style="width:auto;margin:0;padding:6px 9px;font-size:12px;"
+                            onchange="renderDailyReport()" />
+                    </div>
+                    <div id="reportPreviewContent"></div>
+                </div>
+
+                <div class="card">
+                    <button class="btn btn-primary" onclick="downloadDailyClosingReport()">⬇️ Download Today's Report
+                        (Printable / PDF)</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 3. CLEAN SLIDE-OVER PROFILE DRAWER ==================== -->
+    <div id="drawerBackdrop" class="drawer-backdrop hidden" onclick="closeProfileDrawer()"></div>
+    <aside id="profileDrawer" class="profile-drawer hidden">
+        <div class="drawer-header">
+            <div class="row-between">
+                <div>
+                    <div style="font-size:11px;color:#5eead4;font-weight:700;letter-spacing:0.5px;">VERIFIED SHOP
+                        ACCOUNT</div>
+                    <h2 id="drawerShopName" style="margin:4px 0 2px 0;font-size:18px;">Shop Name</h2>
+                    <div style="font-size:13px;color:#cbd5e1;" id="drawerShopPhone">+91 0000000000</div>
+                </div>
+                <button onclick="closeProfileDrawer()"
+                    style="background:rgba(255,255,255,0.15);border:none;color:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;">✕</button>
+            </div>
+        </div>
+
+        <div class="drawer-body">
+            <div class="drawer-section-title">Appearance</div>
+            <div class="drawer-item" style="cursor:default;">
+                <span>🎨 App Theme</span>
+                <div class="theme-switch">
+                    <button type="button" class="theme-opt active" id="themeLightBtn" onclick="setTheme('light')">☀️
+                        Light</button>
+                    <button type="button" class="theme-opt" id="themeDarkBtn" onclick="setTheme('dark')">🌙
+                        Dark</button>
+                </div>
+            </div>
+
+            <div class="drawer-section-title">Account & Security</div>
+            <button class="drawer-item" onclick="toggleEditProfileBox()">
+                <span>✏️ Edit Shop Name / 4-Digit PIN</span>
+                <span>›</span>
+            </button>
+
+            <div id="editProfileBox" class="card hidden" style="padding:12px;margin-bottom:10px;">
+                <label>Shop Name</label>
+                <input type="text" id="editShopNameInput" />
+                <label>4-Digit PIN (Leave empty to disable PIN)</label>
+                <input type="password" id="editShopPinInput" maxlength="4" inputmode="numeric"
+                    placeholder="4-digit PIN or empty" />
+                <button class="btn btn-primary" style="padding:9px;" onclick="saveProfileEdits()">Save Changes</button>
+            </div>
+
+            <div class="drawer-section-title">History & Downloads</div>
+            <button class="drawer-item" onclick="openDailySalesHistoryModal('all')">
+                <span>📜 All-Time Daily Sales (Cash / UPI / Udhaar)</span>
+                <span>›</span>
+            </button>
+            <button class="drawer-item" onclick="downloadWholesaleHistory()">
+                <span>🏭 Download Wholesale History</span>
+                <span>↓</span>
+            </button>
+
+            <div class="drawer-section-title">Session & Data Management</div>
+            <button class="drawer-item" style="color:var(--blue);" onclick="askLogoutConfirmation()">
+                <span>🚪 Log Out</span>
+                <span>→</span>
+            </button>
+            <button class="drawer-item" style="color:var(--red);border-color:var(--red-bg);"
+                onclick="askEraseDataConfirmation()">
+                <span>🗑️ Erase Every Data (300-Day Backup)</span>
+                <span>!</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== 4. ALL-TIME DAILY SALES HISTORY MODAL ==================== -->
+    <div id="salesHistoryModal" class="modal-overlay hidden"
+        onclick="if(event.target===this) closeDailySalesHistoryModal()">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h3 style="margin:0;font-size:16px;">📜 All-Time Daily Sales History</h3>
+                <button onclick="closeDailySalesHistoryModal()" class="btn btn-outline" style="padding:5px 10px;">✕
+                    Close</button>
+            </div>
+            <div class="modal-body">
+                <div class="pill-bar" id="salesHistoryFilterPills">
+                    <button type="button" class="pill active-filter" style="cursor:pointer;"
+                        onclick="setSalesHistoryFilter('all')">All Sales</button>
+                    <button type="button" class="pill" style="cursor:pointer;"
+                        onclick="setSalesHistoryFilter('Credit')">📕 Only Udhaar</button>
+                    <button type="button" class="pill" style="cursor:pointer;"
+                        onclick="setSalesHistoryFilter('Cash')">💵 Only Cash</button>
+                    <button type="button" class="pill" style="cursor:pointer;" onclick="setSalesHistoryFilter('UPI')">📱
+                        Only UPI</button>
+                </div>
+
+                <input type="text" id="salesHistorySearch"
+                    placeholder="🔍 Search by customer name, date (YYYY-MM-DD), or note..."
+                    oninput="renderDailySalesHistoryModal()" />
+
+                <div class="row-between"
+                    style="background:var(--card-alt);padding:10px 12px;border-radius:10px;border:1px solid var(--border);margin-bottom:10px;">
+                    <div style="font-size:13px;" id="salesHistorySummaryText">Total: <strong>₹0</strong></div>
+                    <button type="button" class="btn btn-primary" style="width:auto;padding:7px 12px;font-size:12px;"
+                        onclick="downloadFilteredSalesHistory()">⬇️ Download This List</button>
+                </div>
+
+                <div id="salesHistoryListBox"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Optional: Paste your Firebase Web App config here when hosted on GitHub Pages (https://) to send real SMS OTPs
+        const FIREBASE_CONFIG = {
+            apiKey: "",
+            authDomain: "",
+            projectId: "",
+            appId: ""
+        };
+
+        const todayStr = () => new Date().toISOString().split("T")[0];
+        const ACCOUNTS_DB_KEY = "apna_vyapar_accounts_db_v3";
+        const ARCHIVE_300D_KEY = "apna_vyapar_300day_vault_v1";
+        const SESSION_KEY = "apna_vyapar_active_phone_v3";
+        const DAYS_300_MS = 300 * 24 * 60 * 60 * 1000;
+
+        let accountsDB = JSON.parse(localStorage.getItem(ACCOUNTS_DB_KEY)) || {};
+        let vault300DB = JSON.parse(localStorage.getItem(ARCHIVE_300D_KEY)) || {};
+        let activePhone = localStorage.getItem(SESSION_KEY) || null;
+        let state = null;
+
+        let generatedOtp = "";
+        let pendingAuthPhone = "";
+        let pendingSignUpName = "";
+        let currentSaleMode = "Cash";
+        let activeDetail = { kind: null, partyId: null, txType: "bill" };
+        let activeSalesHistoryFilter = "all";
+        let pendingConfirmAction = null;
+
+        function esc(str) {
+            return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById("toastBox");
+            t.textContent = msg;
+            t.classList.add("show");
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => t.classList.remove("show"), 3400);
+        }
+
+        function isValidIndianMobile(phone) {
+            if (!/^[6-9]\d{9}$/.test(phone)) return false;
+            // Reject obvious dummy repeating numbers like 9999999999 or 6666666666
+            if (/^(\d)\1{9}$/.test(phone)) return false;
+            return true;
+        }
+
+        // ==================== CUSTOM CONFIRMATION DIALOG ====================
+        function openConfirmModal({ icon, title, message, confirmText, confirmColor, onConfirm }) {
+            document.getElementById("confirmIcon").textContent = icon || "⚠️";
+            document.getElementById("confirmTitle").textContent = title;
+            document.getElementById("confirmMessage").innerHTML = message;
+            const btn = document.getElementById("confirmActionBtn");
+            btn.textContent = confirmText || "Confirm";
+            btn.style.background = confirmColor || "#1e3a8a";
+            pendingConfirmAction = onConfirm;
+            document.getElementById("confirmModal").classList.remove("hidden");
+        }
+
+        function closeConfirmModal() {
+            document.getElementById("confirmModal").classList.add("hidden");
+            pendingConfirmAction = null;
+        }
+
+        function executeConfirmCallback() {
+            const fn = pendingConfirmAction;
+            closeConfirmModal();
+            if (typeof fn === "function") fn();
+        }
+
+        // ==================== OTP DELIVERY (SIMULATED OFFLINE / FIREBASE READY) ====================
+        function triggerOtpDelivery(phone) {
+            generatedOtp = String(Math.floor(1000 + Math.random() * 9000));
+            const isHttps = window.location.protocol === "https:";
+            const hasFirebase = Boolean(FIREBASE_CONFIG.apiKey && isHttps);
+
+            document.getElementById("smsBannerTitle").textContent = hasFirebase
+                ? "📩 REAL SMS OTP SENT"
+                : "📩 TEST OTP (OFFLINE MODE)";
+            document.getElementById("smsBannerText").innerHTML = hasFirebase
+                ? `Real SMS sent to +91 ${esc(phone)}`
+                : `Offline demo OTP for +91 ${esc(phone)}: <strong style="font-size:15px;color:#2dd4bf;letter-spacing:2px;">${generatedOtp}</strong>`;
+            document.getElementById("smsBanner").classList.add("show");
+            clearTimeout(window._smsTimer);
+            window._smsTimer = setTimeout(() => hideSmsBanner(), 15000);
+        }
+
+        function hideSmsBanner() {
+            document.getElementById("smsBanner").classList.remove("show");
+        }
+
+        // ==================== 300-DAY VAULT CLEANUP & RECOVERY ====================
+        function pruneExpiredVaultItems() {
+            const now = Date.now();
+            let changed = false;
+            Object.keys(vault300DB).forEach(ph => {
+                if (vault300DB[ph].expiresAt <= now) {
+                    delete vault300DB[ph];
+                    changed = true;
+                }
+            });
+            if (changed) localStorage.setItem(ARCHIVE_300D_KEY, JSON.stringify(vault300DB));
+        }
+
+        function formatDateFromMs(ms) {
+            return new Date(ms).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+        }
+
+        function openRecoverVaultModal() {
+            pruneExpiredVaultItems();
+            const listBox = document.getElementById("vaultArchiveList");
+            const keys = Object.keys(vault300DB);
+            if (!keys.length) {
+                listBox.innerHTML = "<p style='color:var(--muted);font-size:13px;'>No archived backups available.</p>";
+            } else {
+                listBox.innerHTML = keys.map(ph => {
+                    const entry = vault300DB[ph];
+                    const daysLeft = Math.max(1, Math.ceil((entry.expiresAt - Date.now()) / (24 * 60 * 60 * 1000)));
+                    return `
+          <div class="card" style="padding:12px;">
+            <div class="row-between">
+              <div>
+                <strong>${esc(entry.data.shopName)}</strong>
+                <div style="font-size:12px;color:var(--muted);">+91 ${esc(ph)}</div>
+                <div style="font-size:11px;color:var(--teal);font-weight:700;margin-top:3px;">
+                  ⏳ Kept for ${daysLeft} more days (until ${formatDateFromMs(entry.expiresAt)})
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary" style="width:auto;padding:8px 12px;font-size:12px;" onclick="restoreFrom300DayVault('${esc(ph)}')">
+                Restore
+              </button>
+            </div>
+          </div>
+        `;
+                }).join("");
+            }
+            document.getElementById("recoverModal").classList.remove("hidden");
+        }
+
+        function closeRecoverVaultModal() {
+            document.getElementById("recoverModal").classList.add("hidden");
+        }
+
+        function restoreFrom300DayVault(phone) {
+            const entry = vault300DB[phone];
+            if (!entry) return;
+            accountsDB[phone] = entry.data;
+            delete vault300DB[phone];
+            localStorage.setItem(ACCOUNTS_DB_KEY, JSON.stringify(accountsDB));
+            localStorage.setItem(ARCHIVE_300D_KEY, JSON.stringify(vault300DB));
+            closeRecoverVaultModal();
+            document.getElementById("backup300Notice").classList.add("hidden");
+            showToast("Backup restored! Signing you back in...");
+            completeLogin(phone);
+        }
+
+        function createFreshAccountData(shopName, phone, pin) {
+            return {
+                shopName,
+                shopPhone: phone,
+                shopPin: pin || "",
+                theme: "light",
+                createdAt: todayStr(),
+                dailySales: [],
+                parties: [],
+                khataTx: [],
+                wholesaleStock: []
+            };
+        }
+
+        function saveState() {
+            if (!activePhone || !state) return;
+            accountsDB[activePhone] = state;
+            localStorage.setItem(ACCOUNTS_DB_KEY, JSON.stringify(accountsDB));
+            refreshDatalists();
+            updateKPIs();
+        }
+
+        // ==================== AUTHENTICATION: SIGN IN & SIGN UP ====================
+        function initApp() {
+            pruneExpiredVaultItems();
+            if (activePhone && accountsDB[activePhone]) {
+                state = accountsDB[activePhone];
+                enterMainInterface();
+            } else {
+                activePhone = null;
+                localStorage.removeItem(SESSION_KEY);
+                showAuthScreen();
+            }
+        }
+
+        function showAuthScreen(justErasedInfo = null) {
+            document.body.removeAttribute("data-theme");
+            document.getElementById("mainApp").classList.add("hidden");
+            document.getElementById("authScreen").classList.remove("hidden");
+            renderSavedAccountsList();
+
+            const noticeBox = document.getElementById("backup300Notice");
+            if (justErasedInfo) {
+                noticeBox.innerHTML = `✅ <strong>All active data erased</strong> for <strong>${esc(justErasedInfo.shopName)}</strong>.<br>🛡️ Your backup is safely kept for <strong>300 days</strong> (until <strong>${formatDateFromMs(justErasedInfo.expiresAt)}</strong>) in case you wish to restore it.`;
+                noticeBox.classList.remove("hidden");
+            } else {
+                noticeBox.classList.add("hidden");
+            }
+
+            const vaultCount = Object.keys(vault300DB).length;
+            document.getElementById("recoverVaultSection").classList.toggle("hidden", vaultCount === 0);
+
+            const hasAnyAccount = Object.keys(accountsDB).length > 0;
+            switchAuthMode(hasAnyAccount ? "signin" : "signup");
+        }
+
+        function switchAuthMode(mode) {
+            document.getElementById("tabSignInBtn").classList.toggle("active", mode === "signin");
+            document.getElementById("tabSignUpBtn").classList.toggle("active", mode === "signup");
+            document.getElementById("signInFlow").classList.toggle("hidden", mode !== "signin");
+            document.getElementById("signUpFlow").classList.toggle("hidden", mode !== "signup");
+            if (mode === "signin") resetSignIn();
+            if (mode === "signup") goSignUpStep(1);
+        }
+
+        function renderSavedAccountsList() {
+            const phones = Object.keys(accountsDB);
+            const box = document.getElementById("savedAccountsBox");
+            const list = document.getElementById("savedAccountsList");
+            if (!phones.length) {
+                box.classList.add("hidden");
+                return;
+            }
+            box.classList.remove("hidden");
+            list.innerHTML = phones.map(ph => {
+                const acc = accountsDB[ph];
+                return `
+        <div class="saved-acc-chip" onclick="quickFillSignIn('${esc(ph)}')">
+          <div>
+            <strong>${esc(acc.shopName)}</strong>
+            <div style="font-size:11px;color:#64748b;">+91 ${esc(ph)}</div>
+          </div>
+          <span style="color:#0d9488;font-weight:700;font-size:12px;">Sign In →</span>
+        </div>
+      `;
+            }).join("");
+        }
+
+        function quickFillSignIn(phone) {
+            document.getElementById("siPhone").value = phone;
+            startSignIn();
+        }
+
+        function startSignIn() {
+            const phone = document.getElementById("siPhone").value.replace(/\D/g, "");
+            if (!isValidIndianMobile(phone)) {
+                return showToast("Enter a valid 10-digit Indian mobile number (starting with 6–9).");
+            }
+            if (!accountsDB[phone]) {
+                if (vault300DB[phone]) {
+                    showToast("This account is in your 300-Day Backup Vault. Tap Recover below.");
+                    openRecoverVaultModal();
+                    return;
+                }
+                showToast("Number not registered. Please Sign Up first.");
+                switchAuthMode("signup");
+                document.getElementById("suPhone").value = phone;
+                return;
+            }
+
+            pendingAuthPhone = phone;
+            const acc = accountsDB[phone];
+            document.getElementById("siStepPhone").classList.add("hidden");
+
+            if (acc.shopPin) {
+                document.getElementById("siShopPreview").textContent = acc.shopName;
+                document.getElementById("siPhonePreview").textContent = phone;
+                document.getElementById("siPinInput").value = "";
+                document.getElementById("siStepPin").classList.remove("hidden");
+            } else {
+                switchSignInToOtp();
+            }
+        }
+
+        function verifySignInPin() {
+            const pin = document.getElementById("siPinInput").value.trim();
+            const acc = accountsDB[pendingAuthPhone];
+            if (pin !== acc.shopPin) return showToast("Incorrect PIN. Try again or use OTP.");
+            completeLogin(pendingAuthPhone);
+        }
+
+        function switchSignInToOtp() {
+            document.getElementById("siStepPin").classList.add("hidden");
+            document.getElementById("siStepOtp").classList.remove("hidden");
+            document.getElementById("siOtpPhoneText").textContent = pendingAuthPhone;
+            clearOtpBoxes("si");
+            triggerOtpDelivery(pendingAuthPhone);
+        }
+
+        function verifySignInOtp() {
+            const code = readOtpBoxes("si");
+            if (code !== generatedOtp) return showToast("Invalid OTP. Please check the code.");
+            hideSmsBanner();
+            completeLogin(pendingAuthPhone);
+        }
+
+        function resetSignIn() {
+            document.getElementById("siStepPhone").classList.remove("hidden");
+            document.getElementById("siStepPin").classList.add("hidden");
+            document.getElementById("siStepOtp").classList.add("hidden");
+            hideSmsBanner();
+        }
+
+        function goSignUpStep(step) {
+            [1, 2, 3].forEach(s => {
+                document.getElementById("suStep" + s).classList.toggle("hidden", s !== step);
+                document.getElementById("suDot" + s).classList.toggle("active", s <= step);
+            });
+        }
+
+        // Confirm mobile number BEFORE sending OTP so wrong number is caught immediately
+        function confirmBeforeSignUpOtp() {
+            const shopName = document.getElementById("suShopName").value.trim();
+            const phone = document.getElementById("suPhone").value.replace(/\D/g, "");
+            if (!shopName) return showToast("Please enter your Shop / Business Name.");
+            if (!isValidIndianMobile(phone)) {
+                return showToast("Invalid mobile number. Must be 10 digits starting with 6, 7, 8, or 9.");
+            }
+
+            if (accountsDB[phone]) {
+                showToast("This mobile number is already registered. Please Sign In.");
+                switchAuthMode("signin");
+                document.getElementById("siPhone").value = phone;
+                return;
+            }
+
+            openConfirmModal({
+                icon: "📱",
+                title: "Confirm Mobile Number",
+                message: `We will send the OTP to <strong>+91 ${esc(phone)}</strong> for <strong>${esc(shopName)}</strong>.<br><br>Please double-check that this number is correct.`,
+                confirmText: "Yes, Send OTP",
+                confirmColor: "#0f766e",
+                onConfirm: () => {
+                    pendingSignUpName = shopName;
+                    pendingAuthPhone = phone;
+                    document.getElementById("suOtpPhoneDisplay").textContent = phone;
+                    clearOtpBoxes("su");
+                    goSignUpStep(2);
+                    triggerOtpDelivery(phone);
+                }
+            });
+        }
+
+        function verifySignUpOtp() {
+            const code = readOtpBoxes("su");
+            if (code !== generatedOtp) return showToast("Incorrect OTP. Please enter the 4-digit code.");
+            hideSmsBanner();
+            document.getElementById("suPin").value = "";
+            goSignUpStep(3);
+        }
+
+        function finishSignUp(skipPin) {
+            let pin = "";
+            if (!skipPin) {
+                pin = document.getElementById("suPin").value.trim();
+                if (!/^\d{4}$/.test(pin)) {
+                    return showToast("Enter a 4-digit PIN or tap 'Skip PIN for Now'.");
+                }
+            }
+            accountsDB[pendingAuthPhone] = createFreshAccountData(pendingSignUpName, pendingAuthPhone, pin);
+            localStorage.setItem(ACCOUNTS_DB_KEY, JSON.stringify(accountsDB));
+            showToast("Welcome! Your shop register is ready.");
+            completeLogin(pendingAuthPhone);
+        }
+
+        function resendOtp(prefix) {
+            triggerOtpDelivery(pendingAuthPhone);
+            clearOtpBoxes(prefix);
+            showToast("New OTP sent!");
+        }
+
+        function handleOtpInput(el, prefix, idx) {
+            el.value = el.value.replace(/\D/g, "").slice(0, 1);
+            const inputs = document.querySelectorAll(`#${prefix}OtpGroup .otp-digit`);
+            if (el.value && idx < 3) inputs[idx + 1].focus();
+        }
+
+        function handleOtpKey(e, el, prefix, idx) {
+            const inputs = document.querySelectorAll(`#${prefix}OtpGroup .otp-digit`);
+            if (e.key === "Backspace" && !el.value && idx > 0) inputs[idx - 1].focus();
+        }
+
+        function readOtpBoxes(prefix) {
+            return Array.from(document.querySelectorAll(`#${prefix}OtpGroup .otp-digit`)).map(i => i.value).join("");
+        }
+
+        function clearOtpBoxes(prefix) {
+            const inputs = document.querySelectorAll(`#${prefix}OtpGroup .otp-digit`);
+            inputs.forEach(i => i.value = "");
+            if (inputs[0]) inputs[0].focus();
+        }
+
+        function completeLogin(phone) {
+            activePhone = phone;
+            localStorage.setItem(SESSION_KEY, phone);
+            state = accountsDB[phone];
+            enterMainInterface();
+        }
+
+        function enterMainInterface() {
+            document.getElementById("authScreen").classList.add("hidden");
+            document.getElementById("mainApp").classList.remove("hidden");
+            setTheme(state.theme || "light", false);
+            updateHeaderInfo();
+            refreshDatalists();
+            renderDailySales();
+        }
+
+        function updateHeaderInfo() {
+            document.getElementById("shopTitleHeader").textContent = "📒 " + state.shopName;
+            document.getElementById("shopPhoneHeader").textContent = "📞 +91 " + state.shopPhone;
+            document.getElementById("headerAvatarLetter").textContent = (state.shopName[0] || "S").toUpperCase();
+        }
+
+        // ==================== PROFILE DRAWER ====================
+        function openProfileDrawer() {
+            document.getElementById("drawerShopName").textContent = state.shopName;
+            document.getElementById("drawerShopPhone").textContent = "+91 " + state.shopPhone;
+            document.getElementById("editProfileBox").classList.add("hidden");
+            document.getElementById("drawerBackdrop").classList.remove("hidden");
+            document.getElementById("profileDrawer").classList.remove("hidden");
+        }
+
+        function closeProfileDrawer() {
+            document.getElementById("drawerBackdrop").classList.add("hidden");
+            document.getElementById("profileDrawer").classList.add("hidden");
+        }
+
+        function setTheme(mode, persist = true) {
+            if (mode === "dark") {
+                document.body.setAttribute("data-theme", "dark");
+            } else {
+                document.body.removeAttribute("data-theme");
+            }
+            document.getElementById("themeLightBtn").classList.toggle("active", mode === "light");
+            document.getElementById("themeDarkBtn").classList.toggle("active", mode === "dark");
+            if (persist && state) {
+                state.theme = mode;
+                saveState();
+            }
+        }
+
+        function toggleEditProfileBox() {
+            const box = document.getElementById("editProfileBox");
+            box.classList.toggle("hidden");
+            if (!box.classList.contains("hidden")) {
+                document.getElementById("editShopNameInput").value = state.shopName;
+                document.getElementById("editShopPinInput").value = state.shopPin || "";
+            }
+        }
+
+        function saveProfileEdits() {
+            const newName = document.getElementById("editShopNameInput").value.trim();
+            const newPin = document.getElementById("editShopPinInput").value.trim();
+            if (!newName) return showToast("Shop name cannot be empty.");
+            if (newPin && !/^\d{4}$/.test(newPin)) return showToast("PIN must be 4 digits or left empty.");
+
+            state.shopName = newName;
+            state.shopPin = newPin;
+            saveState();
+            updateHeaderInfo();
+            document.getElementById("drawerShopName").textContent = state.shopName;
+            document.getElementById("editProfileBox").classList.add("hidden");
+            showToast("Shop profile updated!");
+        }
+
+        // Confirmation BEFORE Log Out
+        function askLogoutConfirmation() {
+            openConfirmModal({
+                icon: "🚪",
+                title: "Confirm Log Out",
+                message: `Are you sure you want to log out of <strong>${esc(state.shopName)}</strong> (+91 ${esc(state.shopPhone)})?<br><br>All your sales, retail khata, wholesale khata, and stock remain safely saved.`,
+                confirmText: "Yes, Log Out",
+                confirmColor: "#2563eb",
+                onConfirm: () => {
+                    closeProfileDrawer();
+                    activePhone = null;
+                    state = null;
+                    localStorage.removeItem(SESSION_KEY);
+                    showToast("Logged out safely.");
+                    showAuthScreen();
+                }
+            });
+        }
+
+        // Confirmation BEFORE Erase Data + 300-Day Backup Retention
+        function askEraseDataConfirmation() {
+            const expiryMs = Date.now() + DAYS_300_MS;
+            const expiryDateFormatted = formatDateFromMs(expiryMs);
+
+            openConfirmModal({
+                icon: "🗑️",
+                title: "Erase All Data & Reset App?",
+                message: `We will erase all active data for <strong>${esc(state.shopName)}</strong> so the app is ready for a new user.<br><br>🛡️ <strong>300-Day Backup Guarantee:</strong> We will keep a safety backup of your data for <strong>300 days</strong> (until <strong>${expiryDateFormatted}</strong>) in case you want to restore it later.`,
+                confirmText: "Erase & Keep 300-Day Backup",
+                confirmColor: "#dc2626",
+                onConfirm: () => {
+                    const archivedInfo = {
+                        shopName: state.shopName,
+                        expiresAt: expiryMs
+                    };
+
+                    // Archive into 300-day vault before removing from active register
+                    vault300DB[activePhone] = {
+                        archivedAt: Date.now(),
+                        expiresAt: expiryMs,
+                        data: JSON.parse(JSON.stringify(state))
+                    };
+                    localStorage.setItem(ARCHIVE_300D_KEY, JSON.stringify(vault300DB));
+
+                    delete accountsDB[activePhone];
+                    localStorage.setItem(ACCOUNTS_DB_KEY, JSON.stringify(accountsDB));
+                    localStorage.removeItem(SESSION_KEY);
+
+                    activePhone = null;
+                    state = null;
+                    document.getElementById("suShopName").value = "";
+                    document.getElementById("suPhone").value = "";
+                    document.getElementById("suPin").value = "";
+                    document.getElementById("siPhone").value = "";
+
+                    closeProfileDrawer();
+                    showAuthScreen(archivedInfo);
+                }
+            });
+        }
+
+        // ==================== ALL-TIME DAILY SALES HISTORY ====================
+        function openDailySalesHistoryModal(filterMode = "all") {
+            closeProfileDrawer();
+            activeSalesHistoryFilter = filterMode;
+            document.getElementById("salesHistorySearch").value = "";
+            document.getElementById("salesHistoryModal").classList.remove("hidden");
+            updateSalesHistoryFilterPills();
+            renderDailySalesHistoryModal();
+        }
+
+        function closeDailySalesHistoryModal() {
+            document.getElementById("salesHistoryModal").classList.add("hidden");
+        }
+
+        function setSalesHistoryFilter(mode) {
+            activeSalesHistoryFilter = mode;
+            updateSalesHistoryFilterPills();
+            renderDailySalesHistoryModal();
+        }
+
+        function updateSalesHistoryFilterPills() {
+            const map = { all: 0, Credit: 1, Cash: 2, UPI: 3 };
+            const pills = document.querySelectorAll("#salesHistoryFilterPills .pill");
+            pills.forEach((p, idx) => {
+                p.classList.toggle("active-filter", idx === map[activeSalesHistoryFilter]);
+            });
+        }
+
+        function getFilteredDailySales() {
+            const q = document.getElementById("salesHistorySearch").value.toLowerCase();
+            return state.dailySales.filter(s => {
+                if (activeSalesHistoryFilter !== "all" && s.mode !== activeSalesHistoryFilter) return false;
+                const hay = `${s.date} ${s.note} ${s.customer} ${s.mode}`.toLowerCase();
+                return hay.includes(q);
+            });
+        }
+
+        function renderDailySalesHistoryModal() {
+            const list = getFilteredDailySales();
+            const totalAmt = list.reduce((a, b) => a + b.amount, 0);
+            const labelMap = { all: "All Sales", Credit: "Only Udhaar", Cash: "Only Cash", UPI: "Only UPI" };
+
+            document.getElementById("salesHistorySummaryText").innerHTML =
+                `${labelMap[activeSalesHistoryFilter]} (${list.length}): <strong>₹${totalAmt.toLocaleString("en-IN")}</strong>`;
+
+            const box = document.getElementById("salesHistoryListBox");
+            if (!list.length) {
+                box.innerHTML = "<p style='color:var(--muted);font-size:13px;'>No sales entries found for this filter.</p>";
+                return;
+            }
+
+            box.innerHTML = list.map(s => {
+                const badgeClass = s.mode === "Cash" ? "badge-green" : (s.mode === "UPI" ? "badge-blue" : "badge-red");
+                const modeLabel = s.mode === "Credit" ? "Udhaar" : s.mode;
+                return `
+        <div class="tx-row">
+          <div>
+            <strong>${esc(s.note)}</strong> <span class="badge ${badgeClass}" style="margin-left:5px;">${modeLabel}</span>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">
+              ${esc(s.date)} ${s.mode === "Credit" ? `• Member: <strong>${esc(s.customer)}</strong>` : ""}
+            </div>
+          </div>
+          <strong>₹${s.amount.toLocaleString("en-IN")}</strong>
+        </div>
+      `;
+            }).join("");
+        }
+
+        function downloadFilteredSalesHistory() {
+            const list = getFilteredDailySales();
+            const totalAmt = list.reduce((a, b) => a + b.amount, 0);
+            const titleMap = {
+                all: "All-Time Daily Sales History",
+                Credit: "All-Time Udhaar (Credit) Sales History",
+                Cash: "All-Time Cash Sales History",
+                UPI: "All-Time UPI Sales History"
+            };
+            const title = titleMap[activeSalesHistoryFilter];
+
+            const rowsHtml = list.length
+                ? list.map(s => `
+          <tr>
+            <td>${esc(s.date)}</td>
+            <td>${s.mode === "Credit" ? "Udhaar" : esc(s.mode)}</td>
+            <td>${esc(s.customer)}</td>
+            <td>${esc(s.note)}</td>
+            <td style="text-align:right;font-weight:700;">₹${s.amount.toLocaleString("en-IN")}</td>
+          </tr>
+        `).join("")
+                : `<tr><td colspan="5" style="text-align:center;color:#64748b;">No records found.</td></tr>`;
+
+            const doc = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${title}</title>
+      <style>
+        body{font-family:system-ui,sans-serif;max-width:720px;margin:20px auto;padding:16px;color:#0f172a;}
+        h2{text-align:center;color:#1e3a8a;margin-bottom:4px;}
+        .sub{text-align:center;color:#64748b;font-size:13px;margin-bottom:14px;}
+        .kpi{background:#eff6ff;padding:10px 14px;border-radius:8px;font-weight:700;margin-bottom:14px;display:flex;justify-content:space-between;}
+        table{width:100%;border-collapse:collapse;font-size:13px;}
+        th,td{border:1px solid #cbd5e1;padding:8px;text-align:left;}
+        th{background:#1e3a8a;color:#fff;}
+        @media print { .no-print { display:none; } }
+      </style></head><body>
+      <h2>${esc(state.shopName)} — ${title}</h2>
+      <div class="sub">Mobile: +91 ${esc(state.shopPhone)} | Generated on ${todayStr()}</div>
+      <div class="no-print" style="text-align:center;margin-bottom:12px;">
+        <button onclick="window.print()" style="padding:8px 16px;background:#1e3a8a;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;">🖨️ Print / Save as PDF</button>
+      </div>
+      <div class="kpi"><span>Total Entries: ${list.length}</span><span>Total Amount: ₹${totalAmt.toLocaleString("en-IN")}</span></div>
+      <table>
+        <thead><tr><th>Date</th><th>Mode</th><th>Customer</th><th>Note</th><th style="text-align:right;">Amount</th></tr></thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+      </body></html>`;
+
+            const blob = new Blob([doc], { type: "text/html;charset=utf-8;" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = `${activeSalesHistoryFilter}_Sales_History_${todayStr()}.html`;
+            a.click();
+            showToast("Sales history downloaded!");
+        }
+
+        // ==================== DOWNLOAD WHOLESALE HISTORY ====================
+        function downloadWholesaleHistory() {
+            closeProfileDrawer();
+            const wsParties = state.parties.filter(p => p.kind === "wholesale");
+            let totalSentAll = 0;
+            let totalPaidAll = 0;
+
+            const partySections = wsParties.map(p => {
+                const stats = getPartyStats(p.id);
+                totalSentAll += stats.totalSent;
+                totalPaidAll += stats.totalPaid;
+                const txs = state.khataTx.filter(t => t.partyId === p.id);
+
+                const txRows = txs.length
+                    ? txs.map(t => `
+            <tr>
+              <td>${esc(t.date)}</td>
+              <td>${t.type === "bill" ? "Maal Bheja (Goods Sent)" : "Payment Received (Jama)"}</td>
+              <td>${esc(t.note)}</td>
+              <td style="text-align:right;font-weight:700;color:${t.type === "bill" ? "#dc2626" : "#059669"};">
+                ${t.type === "bill" ? "+ ₹" + t.amount.toLocaleString("en-IN") : "- ₹" + t.amount.toLocaleString("en-IN")}
+              </td>
+            </tr>
+          `).join("")
+                    : `<tr><td colspan="4" style="color:#64748b;text-align:center;">No transactions yet.</td></tr>`;
+
+                return `
+        <div style="margin-bottom:18px;border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;">
+          <div style="background:#f1f5f9;padding:9px 12px;display:flex;justify-content:space-between;font-weight:700;">
+            <span>${esc(p.name)} ${p.phone ? "(+91 " + esc(p.phone) + ")" : ""}</span>
+            <span style="color:${stats.due > 0 ? "#dc2626" : "#059669"};">Pending Due: ₹${stats.due.toLocaleString("en-IN")}</span>
+          </div>
+          <table>
+            <thead><tr><th>Date</th><th>Type</th><th>Details</th><th style="text-align:right;">Amount</th></tr></thead>
+            <tbody>${txRows}</tbody>
+          </table>
+        </div>
+      `;
+            }).join("");
+
+            const stockRows = state.wholesaleStock.length
+                ? state.wholesaleStock.map(i => `
+          <tr>
+            <td>${esc(i.name)}</td>
+            <td>₹${i.rate}/${esc(i.unit)}</td>
+            <td>${i.totalIn || 0} ${esc(i.unit)}</td>
+            <td>${i.totalOut || 0} ${esc(i.unit)}</td>
+            <td style="font-weight:700;color:${i.stockLeft <= i.minStock ? "#dc2626" : "#059669"};">${i.stockLeft} ${esc(i.unit)}</td>
+          </tr>
+        `).join("")
+                : `<tr><td colspan="5" style="text-align:center;color:#64748b;">No wholesale stock items added.</td></tr>`;
+
+            const doc = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Wholesale History ${todayStr()}</title>
+      <style>
+        body{font-family:system-ui,sans-serif;max-width:740px;margin:20px auto;padding:16px;color:#0f172a;}
+        h2{text-align:center;color:#1e3a8a;margin-bottom:4px;}
+        .sub{text-align:center;color:#64748b;font-size:13px;margin-bottom:14px;}
+        .summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;}
+        .sbox{background:#f8fafc;border:1px solid #cbd5e1;padding:10px;border-radius:8px;text-align:center;}
+        table{width:100%;border-collapse:collapse;font-size:13px;}
+        th,td{border-top:1px solid #e2e8f0;padding:7px 10px;text-align:left;}
+        th{background:#1e3a8a;color:#fff;}
+        @media print { .no-print { display:none; } }
+      </style></head><body>
+      <h2>${esc(state.shopName)} — Complete Wholesale History</h2>
+      <div class="sub">Mobile: +91 ${esc(state.shopPhone)} | Generated on ${todayStr()}</div>
+      <div class="no-print" style="text-align:center;margin-bottom:12px;">
+        <button onclick="window.print()" style="padding:8px 16px;background:#1e3a8a;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;">🖨️ Print / Save as PDF</button>
+      </div>
+      <div class="summary">
+        <div class="sbox"><small>Total Maal Sent</small><div style="font-weight:800;font-size:15px;">₹${totalSentAll.toLocaleString("en-IN")}</div></div>
+        <div class="sbox"><small>Total Paid Received</small><div style="font-weight:800;font-size:15px;color:#059669;">₹${totalPaidAll.toLocaleString("en-IN")}</div></div>
+        <div class="sbox"><small>Net Wholesale Due</small><div style="font-weight:800;font-size:15px;color:#dc2626;">₹${Math.max(0, totalSentAll - totalPaidAll).toLocaleString("en-IN")}</div></div>
+      </div>
+      <h3 style="color:#1e3a8a;">1. Wholesale Party-Wise Ledger</h3>
+      ${partySections || "<p style='color:#64748b;'>No wholesale parties recorded yet.</p>"}
+      <h3 style="color:#1e3a8a;margin-top:20px;">2. Wholesale Stock Summary</h3>
+      <table style="border:1px solid #cbd5e1;">
+        <thead><tr><th>Item</th><th>Rate</th><th>Total In</th><th>Sent Out</th><th>Stock Left</th></tr></thead>
+        <tbody>${stockRows}</tbody>
+      </table>
+      </body></html>`;
+
+            const blob = new Blob([doc], { type: "text/html;charset=utf-8;" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = `Wholesale_History_${todayStr()}.html`;
+            a.click();
+            showToast("Wholesale History downloaded!");
+        }
+
+        // ==================== TABS & KPIS ====================
+        function switchTab(tab, btn) {
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            ["sales", "retail", "wholesale", "wstock", "report"].forEach(t => {
+                document.getElementById("tab-" + t).classList.toggle("hidden", t !== tab);
+            });
+            if (tab === "sales") renderDailySales();
+            if (tab === "retail") { closePartyDetail("retail"); renderPartyList("retail"); }
+            if (tab === "wholesale") { closePartyDetail("wholesale"); renderPartyList("wholesale"); }
+            if (tab === "wstock") renderWholesaleStock();
+            if (tab === "report") {
+                document.getElementById("reportDateInput").value = document.getElementById("salesDateFilter").value || todayStr();
+                renderDailyReport();
+            }
+        }
+
+        function refreshDatalists() {
+            const retailNames = state.parties.filter(p => p.kind === "retail").map(p => `<option value="${esc(p.name)}">`).join("");
+            document.getElementById("retailCustDatalist").innerHTML = retailNames;
+        }
+
+        function getPartyStats(partyId) {
+            const txs = state.khataTx.filter(t => t.partyId === partyId);
+            const totalSent = txs.filter(t => t.type === "bill").reduce((a, b) => a + b.amount, 0);
+            const totalPaid = txs.filter(t => t.type === "paid").reduce((a, b) => a + b.amount, 0);
+            return { totalSent, totalPaid, due: totalSent - totalPaid };
+        }
+
+        function updateKPIs() {
+            const selDate = document.getElementById("salesDateFilter").value || todayStr();
+            const dayRows = state.dailySales.filter(s => s.date === selDate);
+            const totalSales = dayRows.reduce((a, b) => a + b.amount, 0);
+            const cashUpi = dayRows.filter(s => s.mode === "Cash" || s.mode === "UPI").reduce((a, b) => a + b.amount, 0);
+
+            const retailBaki = state.parties
+                .filter(p => p.kind === "retail")
+                .reduce((acc, p) => acc + Math.max(0, getPartyStats(p.id).due), 0);
+
+            const wholesaleBaki = state.parties
+                .filter(p => p.kind === "wholesale")
+                .reduce((acc, p) => acc + Math.max(0, getPartyStats(p.id).due), 0);
+
+            document.getElementById("kpiDaySales").textContent = "₹" + totalSales.toLocaleString("en-IN");
+            document.getElementById("kpiDayCashUpi").textContent = "₹" + cashUpi.toLocaleString("en-IN");
+            document.getElementById("kpiRetailBaki").textContent = "₹" + retailBaki.toLocaleString("en-IN");
+            document.getElementById("kpiWholesaleBaki").textContent = "₹" + wholesaleBaki.toLocaleString("en-IN");
+        }
+
+        // ==================== 1. DAILY SALES ====================
+        function selectSaleMode(mode) {
+            currentSaleMode = mode;
+            document.getElementById("btnModeCash").className = "mode-btn" + (mode === "Cash" ? " active-cash" : "");
+            document.getElementById("btnModeUpi").className = "mode-btn" + (mode === "UPI" ? " active-upi" : "");
+            document.getElementById("btnModeCredit").className = "mode-btn" + (mode === "Credit" ? " active-credit" : "");
+            document.getElementById("creditCustomerBox").classList.toggle("hidden", mode !== "Credit");
+        }
+
+        function saveDailySale() {
+            const date = document.getElementById("salesDateFilter").value || todayStr();
+            const amount = parseFloat(document.getElementById("dsAmount").value) || 0;
+            const note = document.getElementById("dsNote").value.trim() || (currentSaleMode === "Credit" ? "Credit Sale" : "Counter Sale");
+            const customer = document.getElementById("dsCustomer").value.trim();
+
+            if (amount <= 0) return showToast("Please enter sale amount.");
+            if (currentSaleMode === "Credit" && !customer) {
+                return showToast("Enter customer name so credit is added to Retail Khata.");
+            }
+
+            const saleId = Date.now() + Math.floor(Math.random() * 1000);
+            state.dailySales.unshift({
+                id: saleId,
+                date,
+                amount,
+                mode: currentSaleMode,
+                note,
+                customer: currentSaleMode === "Credit" ? customer : "Walk-in"
+            });
+
+            if (currentSaleMode === "Credit") {
+                let member = state.parties.find(p => p.kind === "retail" && p.name.toLowerCase() === customer.toLowerCase());
+                if (!member) {
+                    member = { id: Date.now() + 50, kind: "retail", name: customer, phone: "" };
+                    state.parties.unshift(member);
+                }
+                state.khataTx.push({
+                    id: saleId + 1,
+                    partyId: member.id,
+                    linkedSaleId: saleId,
+                    date,
+                    type: "bill",
+                    note,
+                    qty: 1,
+                    rate: amount,
+                    amount
+                });
+            }
+
+            document.getElementById("dsAmount").value = "";
+            document.getElementById("dsNote").value = "";
+            document.getElementById("dsCustomer").value = "";
+            selectSaleMode("Cash");
+
+            saveState();
+            renderDailySales();
+            showToast("Sale saved!");
+        }
+
+        function deleteDailySale(saleId) {
+            openConfirmModal({
+                icon: "🗑️",
+                title: "Delete Sale Entry?",
+                message: "Remove this sale entry from your daily register?",
+                confirmText: "Delete",
+                confirmColor: "#dc2626",
+                onConfirm: () => {
+                    state.dailySales = state.dailySales.filter(s => s.id !== saleId);
+                    state.khataTx = state.khataTx.filter(t => t.linkedSaleId !== saleId);
+                    saveState();
+                    renderDailySales();
+                    showToast("Sale entry deleted.");
+                }
+            });
+        }
+
+        function renderDailySales() {
+            const selDate = document.getElementById("salesDateFilter").value || todayStr();
+            document.getElementById("selectedDateLabel").textContent = selDate;
+            const rows = state.dailySales.filter(s => s.date === selDate);
+
+            const cash = rows.filter(r => r.mode === "Cash").reduce((a, b) => a + b.amount, 0);
+            const upi = rows.filter(r => r.mode === "UPI").reduce((a, b) => a + b.amount, 0);
+            const credit = rows.filter(r => r.mode === "Credit").reduce((a, b) => a + b.amount, 0);
+
+            document.getElementById("dailySplitBar").innerHTML = `
+      <span class="pill text-green">💵 Cash: ₹${cash.toLocaleString("en-IN")}</span>
+      <span class="pill text-blue">📱 UPI: ₹${upi.toLocaleString("en-IN")}</span>
+      <span class="pill text-red">📕 Credit: ₹${credit.toLocaleString("en-IN")}</span>
+    `;
+
+            const box = document.getElementById("dailySalesList");
+            if (!rows.length) {
+                box.innerHTML = "<p style='color:var(--muted);font-size:13px;'>No sales recorded for this date yet. Enter an amount above to start.</p>";
+                updateKPIs();
+                return;
+            }
+
+            box.innerHTML = rows.map(r => {
+                const badgeClass = r.mode === "Cash" ? "badge-green" : (r.mode === "UPI" ? "badge-blue" : "badge-red");
+                return `
+        <div class="tx-row">
+          <div>
+            <strong>₹${r.amount.toLocaleString("en-IN")}</strong>
+            <span class="badge ${badgeClass}" style="margin-left:6px;">${esc(r.mode)}</span>
+            <div style="font-size:12px;color:var(--muted);margin-top:3px;">
+              ${esc(r.note)} ${r.mode === "Credit" ? `• Member: <strong>${esc(r.customer)}</strong>` : ""}
+            </div>
+          </div>
+          <small style="color:var(--muted);cursor:pointer;" onclick="deleteDailySale(${r.id})">Delete</small>
+        </div>
+      `;
+            }).join("");
+            updateKPIs();
+        }
+
+        // ==================== 2 & 3. RETAIL & WHOLESALE KHATA ====================
+        function addParty(kind) {
+            const nameEl = document.getElementById(kind === "retail" ? "newRetailName" : "newWholesaleName");
+            const phoneEl = document.getElementById(kind === "retail" ? "newRetailPhone" : "newWholesalePhone");
+            const name = nameEl.value.trim();
+            const phone = phoneEl.value.trim();
+            if (!name) return showToast("Please enter name.");
+
+            state.parties.unshift({ id: Date.now() + Math.floor(Math.random() * 1000), kind, name, phone });
+            nameEl.value = "";
+            phoneEl.value = "";
+            saveState();
+            renderPartyList(kind);
+            showToast(name + " added!");
+        }
+
+        function renderPartyList(kind) {
+            const q = document.getElementById(kind === "retail" ? "searchRetail" : "searchWholesale").value.toLowerCase();
+            const box = document.getElementById(kind === "retail" ? "retailPartyList" : "wholesalePartyList");
+            const list = state.parties.filter(p => p.kind === kind && (p.name.toLowerCase().includes(q) || (p.phone && p.phone.includes(q))));
+
+            if (!list.length) {
+                box.innerHTML = "<p style='color:var(--muted);font-size:13px;'>No members/parties added yet.</p>";
+                return;
+            }
+
+            box.innerHTML = list.map(p => {
+                const stats = getPartyStats(p.id);
+                return `
+        <div class="list-card" onclick="openPartyDetail('${kind}', ${p.id})">
+          <div>
+            <strong>${esc(p.name)}</strong>
+            <div style="font-size:12px;color:var(--muted);margin-top:3px;">
+              Total Sent: ₹${stats.totalSent.toLocaleString("en-IN")} • Paid: ₹${stats.totalPaid.toLocaleString("en-IN")}
+            </div>
+          </div>
+          <span class="badge ${stats.due > 0 ? "badge-red" : "badge-green"}">
+            ${stats.due > 0 ? "Due: ₹" + stats.due.toLocaleString("en-IN") : "Clear"}
+          </span>
+        </div>
+      `;
+            }).join("");
+        }
+
+        function openPartyDetail(kind, partyId) {
+            activeDetail = { kind, partyId, txType: "bill" };
+            document.getElementById(kind + "ListView").classList.add("hidden");
+            document.getElementById(kind + "DetailView").classList.remove("hidden");
+            renderPartyDetail();
+        }
+
+        function closePartyDetail(kind) {
+            document.getElementById(kind + "DetailView").classList.add("hidden");
+            document.getElementById(kind + "ListView").classList.remove("hidden");
+            renderPartyList(kind);
+        }
+
+        function renderPartyDetail() {
+            const { kind, partyId } = activeDetail;
+            const party = state.parties.find(p => p.id === partyId);
+            const stats = getPartyStats(partyId);
+            const txs = state.khataTx.filter(t => t.partyId === partyId).slice().reverse();
+
+            const billBtnText = kind === "wholesale" ? "+ Maal Bheja (Send Goods)" : "+ Udhaar Diya (Add Credit)";
+            const paidBtnText = "+ Payment Received (Jama)";
+            const wsOptions = state.wholesaleStock.map(item =>
+                `<option value="${item.id}">${esc(item.name)} (Left: ${item.stockLeft} ${esc(item.unit)} @ ₹${item.rate})</option>`
+            ).join("");
+
+            document.getElementById(kind + "DetailView").innerHTML = `
+      <button class="btn btn-outline" style="margin-bottom:10px;" onclick="closePartyDetail('${kind}')">← Back to All</button>
+      <div class="card">
+        <div class="row-between">
+          <div>
+            <h2 style="margin:0 0 3px 0;font-size:18px;">${esc(party.name)}</h2>
+            <small style="color:var(--muted);">${esc(party.phone) || "No phone saved"}</small>
+          </div>
+          <div style="text-align:right;">
+            <small style="color:var(--muted);display:block;">Pending Due (Baki)</small>
+            <strong class="${stats.due > 0 ? "text-red" : "text-green"}" style="font-size:18px;">₹${stats.due.toLocaleString("en-IN")}</strong>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-top:8px;">
+          Total Goods/Credit Given: <strong>₹${stats.totalSent.toLocaleString("en-IN")}</strong> | Total Received: <strong class="text-green">₹${stats.totalPaid.toLocaleString("en-IN")}</strong>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:12px;">
+          <button class="btn btn-red" onclick="openKhataForm('bill')">${billBtnText}</button>
+          <button class="btn btn-green" onclick="openKhataForm('paid')">${paidBtnText}</button>
+          <button class="btn btn-outline" onclick="sharePartyWhatsApp()">📲 Slip</button>
+        </div>
+      </div>
+
+      <div id="khataFormBox" class="card hidden">
+        <h3 id="khataFormTitle" style="margin-top:0;font-size:15px;"></h3>
+
+        <div id="billInputSection">
+          ${kind === "wholesale" ? `
+            <label>Select Wholesale Stock Item (Optional — auto-deducts stock)</label>
+            <select id="kWsItemSelect" onchange="onSelectWholesaleStockItem()">
+              <option value="">-- Direct Lump-Sum Amount (No Stock Item) --</option>
+              ${wsOptions}
+            </select>
+            <div id="kWsQtyRow" class="grid-2 hidden">
+              <div>
+                <label>Quantity Sent</label>
+                <input type="number" id="kWsQty" value="1" min="1" step="any" oninput="calcWholesaleBill()" />
+              </div>
+              <div>
+                <label>Rate per Unit (₹)</label>
+                <input type="number" id="kWsRate" placeholder="0" step="any" oninput="calcWholesaleBill()" />
+              </div>
+            </div>
+          ` : ""}
+          <label>Total Amount (₹) *</label>
+          <input type="number" id="kBillAmount" class="amount-big" placeholder="Enter amount" step="any" />
+          <label>Note / Item Details (Optional)</label>
+          <input type="text" id="kBillNote" placeholder="Optional: e.g. Thermocol plates 10 bundles / Grocery" />
+        </div>
+
+        <div id="paidInputSection" class="hidden">
+          <label>Amount Received (₹) *</label>
+          <input type="number" id="kPaidAmount" class="amount-big" placeholder="Enter received amount" step="any" />
+          <label>Payment Mode</label>
+          <select id="kPaidMode">
+            <option value="Cash Received">Cash Received</option>
+            <option value="UPI / Online Received">UPI / Online Received</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+          </select>
+        </div>
+
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-primary" onclick="saveKhataTx()">Save Entry</button>
+          <button class="btn btn-outline" onclick="document.getElementById('khataFormBox').classList.add('hidden')">Cancel</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0;font-size:15px;">History</h3>
+        ${txs.length ? txs.map(t => `
+          <div class="tx-row">
+            <div>
+              <strong>${esc(t.note)}</strong>
+              <div style="font-size:12px;color:var(--muted);">${t.date}</div>
+            </div>
+            <div style="text-align:right;">
+              <strong class="${t.type === "bill" ? "text-red" : "text-green"}">
+                ${t.type === "bill" ? "+ ₹" + t.amount.toLocaleString("en-IN") : "- ₹" + t.amount.toLocaleString("en-IN")}
+              </strong>
+              <div><small style="color:var(--muted);cursor:pointer;" onclick="deleteKhataTx(${t.id})">Delete</small></div>
+            </div>
+          </div>
+        `).join("") : "<p style='color:var(--muted);font-size:13px;'>No entries yet.</p>"}
+      </div>
+    `;
+        }
+
+        function openKhataForm(type) {
+            activeDetail.txType = type;
+            document.getElementById("khataFormBox").classList.remove("hidden");
+            document.getElementById("khataFormTitle").textContent = type === "bill"
+                ? (activeDetail.kind === "wholesale" ? "➕ Send Goods / Add Bulk Bill" : "➕ Add Retail Credit (Udhaar)")
+                : "✅ Record Payment Received";
+            document.getElementById("billInputSection").classList.toggle("hidden", type !== "bill");
+            document.getElementById("paidInputSection").classList.toggle("hidden", type !== "paid");
+        }
+
+        function onSelectWholesaleStockItem() {
+            const itemId = parseInt(document.getElementById("kWsItemSelect").value);
+            const qtyRow = document.getElementById("kWsQtyRow");
+            if (!itemId) {
+                qtyRow.classList.add("hidden");
+                return;
+            }
+            const item = state.wholesaleStock.find(i => i.id === itemId);
+            if (item) {
+                qtyRow.classList.remove("hidden");
+                document.getElementById("kWsQty").value = 1;
+                document.getElementById("kWsRate").value = item.rate;
+                document.getElementById("kBillNote").value = `${item.name} (1 ${item.unit})`;
+                calcWholesaleBill();
+            }
+        }
+
+        function calcWholesaleBill() {
+            const itemId = parseInt(document.getElementById("kWsItemSelect").value);
+            const item = state.wholesaleStock.find(i => i.id === itemId);
+            const qty = parseFloat(document.getElementById("kWsQty").value) || 0;
+            const rate = parseFloat(document.getElementById("kWsRate").value) || 0;
+            document.getElementById("kBillAmount").value = (qty * rate).toFixed(2);
+            if (item) {
+                document.getElementById("kBillNote").value = `${item.name} (${qty} ${item.unit})`;
+            }
+        }
+
+        function saveKhataTx() {
+            const { kind, partyId, txType } = activeDetail;
+            const date = todayStr();
+
+            if (txType === "bill") {
+                const amount = parseFloat(document.getElementById("kBillAmount").value) || 0;
+                let note = document.getElementById("kBillNote").value.trim() || (kind === "wholesale" ? "Wholesale Goods Sent" : "Retail Credit");
+                if (amount <= 0) return showToast("Please enter valid amount.");
+
+                if (kind === "wholesale") {
+                    const selEl = document.getElementById("kWsItemSelect");
+                    const itemId = selEl ? parseInt(selEl.value) : null;
+                    if (itemId) {
+                        const item = state.wholesaleStock.find(i => i.id === itemId);
+                        const qty = parseFloat(document.getElementById("kWsQty").value) || 0;
+                        if (item && qty > 0) {
+                            item.totalOut = (item.totalOut || 0) + qty;
+                            item.stockLeft = Math.max(0, (item.stockLeft || 0) - qty);
+                        }
+                    }
+                }
+
+                state.khataTx.push({ id: Date.now() + Math.floor(Math.random() * 1000), partyId, linkedSaleId: null, date, type: "bill", note, amount });
+            } else {
+                const amount = parseFloat(document.getElementById("kPaidAmount").value) || 0;
+                const mode = document.getElementById("kPaidMode").value;
+                if (amount <= 0) return showToast("Please enter valid payment amount.");
+                state.khataTx.push({ id: Date.now() + Math.floor(Math.random() * 1000), partyId, linkedSaleId: null, date, type: "paid", note: mode, amount });
+            }
+
+            saveState();
+            renderPartyDetail();
+            showToast("Entry saved!");
+        }
+
+        function deleteKhataTx(txId) {
+            openConfirmModal({
+                icon: "🗑️",
+                title: "Delete Khata Entry?",
+                message: "Remove this entry from the party ledger?",
+                confirmText: "Delete",
+                confirmColor: "#dc2626",
+                onConfirm: () => {
+                    state.khataTx = state.khataTx.filter(t => t.id !== txId);
+                    saveState();
+                    renderPartyDetail();
+                }
+            });
+        }
+
+        function sharePartyWhatsApp() {
+            const party = state.parties.find(p => p.id === activeDetail.partyId);
+            const stats = getPartyStats(party.id);
+            const title = activeDetail.kind === "wholesale" ? "Wholesale Account Statement" : "Retail Khata Statement";
+            const msg = `*${state.shopName}* (Ph: +91 ${state.shopPhone})\n_${title}_\n\nParty: *${party.name}*\nTotal Billed: Rs. ${stats.totalSent.toLocaleString("en-IN")}\nTotal Paid: Rs. ${stats.totalPaid.toLocaleString("en-IN")}\n*Pending Due (Baki): Rs. ${stats.due.toLocaleString("en-IN")}*`;
+            const phone = party.phone ? "91" + party.phone.replace(/\D/g, "").slice(-10) : "";
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, "_blank");
+        }
+
+        // ==================== 4. WHOLESALE STOCK ====================
+        function saveWholesaleItem() {
+            const name = document.getElementById("wsItemName").value.trim();
+            const unit = document.getElementById("wsItemUnit").value.trim() || "Units";
+            const rate = parseFloat(document.getElementById("wsItemRate").value) || 0;
+            const stock = parseFloat(document.getElementById("wsItemStock").value) || 0;
+            const minStock = parseFloat(document.getElementById("wsItemMin").value) || 5;
+            if (!name) return showToast("Enter wholesale item name.");
+
+            const existing = state.wholesaleStock.find(i => i.name.toLowerCase() === name.toLowerCase());
+            if (existing) {
+                existing.unit = unit;
+                existing.rate = rate;
+                existing.stockLeft = stock;
+                existing.minStock = minStock;
+            } else {
+                state.wholesaleStock.unshift({
+                    id: Date.now() + Math.floor(Math.random() * 1000),
+                    name, unit, rate, totalIn: stock, totalOut: 0, stockLeft: stock, minStock
+                });
+            }
+
+            document.getElementById("wsItemName").value = "";
+            document.getElementById("wsItemRate").value = "";
+            document.getElementById("wsItemStock").value = "";
+            saveState();
+            renderWholesaleStock();
+            showToast("Wholesale stock updated!");
+        }
+
+        function adjustWholesaleStock(itemId, deltaSign) {
+            const item = state.wholesaleStock.find(i => i.id === itemId);
+            if (!item) return;
+            const label = deltaSign > 0 ? `Add new stock for ${item.name} (${item.unit}):` : `Deduct / Stock Out for ${item.name} (${item.unit}):`;
+            const qty = parseFloat(prompt(label, "1"));
+            if (!qty || qty <= 0) return;
+
+            if (deltaSign > 0) {
+                item.totalIn = (item.totalIn || 0) + qty;
+                item.stockLeft = (item.stockLeft || 0) + qty;
+            } else {
+                item.totalOut = (item.totalOut || 0) + qty;
+                item.stockLeft = Math.max(0, (item.stockLeft || 0) - qty);
+            }
+            saveState();
+            renderWholesaleStock();
+        }
+
+        function deleteWholesaleItem(itemId) {
+            openConfirmModal({
+                icon: "🗑️",
+                title: "Remove Stock Item?",
+                message: "Remove this item from your Wholesale Stock list?",
+                confirmText: "Remove",
+                confirmColor: "#dc2626",
+                onConfirm: () => {
+                    state.wholesaleStock = state.wholesaleStock.filter(i => i.id !== itemId);
+                    saveState();
+                    renderWholesaleStock();
+                }
+            });
+        }
+
+        function renderWholesaleStock() {
+            const q = document.getElementById("searchWsItem").value.toLowerCase();
+            const box = document.getElementById("wholesaleStockList");
+            const items = state.wholesaleStock.filter(i => i.name.toLowerCase().includes(q));
+
+            if (!items.length) {
+                box.innerHTML = "<p style='color:var(--muted);font-size:13px;'>No wholesale items added yet. Add your thermocol/wholesale items above.</p>";
+                return;
+            }
+
+            box.innerHTML = items.map(it => {
+                const outOfStock = it.stockLeft <= 0;
+                const lowStock = it.stockLeft <= it.minStock;
+                const statusBadge = outOfStock
+                    ? `<span class="badge badge-red">OUT OF STOCK (0 ${esc(it.unit)})</span>`
+                    : (lowStock
+                        ? `<span class="badge badge-red">LOW STOCK: ${it.stockLeft} ${esc(it.unit)} Left</span>`
+                        : `<span class="badge badge-green">IN STOCK: ${it.stockLeft} ${esc(it.unit)} Left</span>`);
+
+                return `
+        <div class="card">
+          <div class="row-between">
+            <div>
+              <strong>${esc(it.name)}</strong>
+              <div style="margin-top:5px;">${statusBadge}</div>
+            </div>
+            <div style="text-align:right;">
+              <strong>₹${it.rate}/${esc(it.unit)}</strong>
+              <div style="font-size:11px;color:var(--muted);">Total In: ${it.totalIn || 0} | Sent: ${it.totalOut || 0}</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;margin-top:11px;">
+            <button class="btn btn-green" style="padding:7px 8px;font-size:12px;" onclick="adjustWholesaleStock(${it.id}, 1)">+ Stock In</button>
+            <button class="btn btn-outline" style="padding:7px 8px;font-size:12px;flex:1;" onclick="adjustWholesaleStock(${it.id}, -1)">- Stock Out</button>
+            <button class="btn btn-outline" style="padding:7px 8px;font-size:12px;color:var(--red);" onclick="deleteWholesaleItem(${it.id})">Delete</button>
+          </div>
+        </div>
+      `;
+            }).join("");
+        }
+
+        // ==================== 5. END-OF-DAY REPORT ====================
+        function buildReportHTML(reportDate) {
+            const dayRows = state.dailySales.filter(s => s.date === reportDate);
+            const totalSold = dayRows.reduce((a, b) => a + b.amount, 0);
+            const cash = dayRows.filter(r => r.mode === "Cash").reduce((a, b) => a + b.amount, 0);
+            const upi = dayRows.filter(r => r.mode === "UPI").reduce((a, b) => a + b.amount, 0);
+            const credit = dayRows.filter(r => r.mode === "Credit").reduce((a, b) => a + b.amount, 0);
+
+            const retailDuesList = state.parties
+                .filter(p => p.kind === "retail")
+                .map(p => ({ name: p.name, due: getPartyStats(p.id).due }))
+                .filter(x => x.due > 0);
+            const totalRetailDue = retailDuesList.reduce((a, b) => a + b.due, 0);
+
+            const wholesaleDuesList = state.parties
+                .filter(p => p.kind === "wholesale")
+                .map(p => ({ name: p.name, due: getPartyStats(p.id).due }))
+                .filter(x => x.due > 0);
+            const totalWholesaleDue = wholesaleDuesList.reduce((a, b) => a + b.due, 0);
+
+            return `
+      <div style="font-size:13px;">
+        <h4 style="margin:6px 0;color:var(--indigo);">1. Daily Sales (${reportDate})</h4>
+        <div class="tx-row"><span>Total Sales</span><strong>₹${totalSold.toLocaleString("en-IN")}</strong></div>
+        <div class="tx-row"><span>Cash Collected</span><strong class="text-green">₹${cash.toLocaleString("en-IN")}</strong></div>
+        <div class="tx-row"><span>UPI Collected</span><strong class="text-blue">₹${upi.toLocaleString("en-IN")}</strong></div>
+        <div class="tx-row"><span>Credit (Udhaar) Given</span><strong class="text-red">₹${credit.toLocaleString("en-IN")}</strong></div>
+
+        <h4 style="margin:14px 0 6px 0;color:var(--indigo);">2. Pending Retail Dues (Total: ₹${totalRetailDue.toLocaleString("en-IN")})</h4>
+        ${retailDuesList.length
+                    ? retailDuesList.map(r => `<div class="tx-row"><span>${esc(r.name)}</span><strong class="text-red">₹${r.due.toLocaleString("en-IN")}</strong></div>`).join("")
+                    : "<p style='color:var(--muted);margin:4px 0;'>No pending retail dues.</p>"}
+
+        <h4 style="margin:14px 0 6px 0;color:var(--indigo);">3. Pending Wholesale Dues (Total: ₹${totalWholesaleDue.toLocaleString("en-IN")})</h4>
+        ${wholesaleDuesList.length
+                    ? wholesaleDuesList.map(w => `<div class="tx-row"><span>${esc(w.name)}</span><strong class="text-amber">₹${w.due.toLocaleString("en-IN")}</strong></div>`).join("")
+                    : "<p style='color:var(--muted);margin:4px 0;'>No pending wholesale dues.</p>"}
+
+        <h4 style="margin:14px 0 6px 0;color:var(--indigo);">4. Wholesale Stock Left</h4>
+        ${state.wholesaleStock.length
+                    ? state.wholesaleStock.map(i => `<div class="tx-row"><span>${esc(i.name)}</span><strong class="${i.stockLeft <= i.minStock ? 'text-red' : 'text-green'}">${i.stockLeft} ${esc(i.unit)} left</strong></div>`).join("")
+                    : "<p style='color:var(--muted);margin:4px 0;'>No wholesale items added.</p>"}
+      </div>
+    `;
+        }
+
+        function renderDailyReport() {
+            const d = document.getElementById("reportDateInput").value || todayStr();
+            document.getElementById("reportPreviewContent").innerHTML = buildReportHTML(d);
+        }
+
+        function downloadDailyClosingReport() {
+            const d = document.getElementById("reportDateInput").value || todayStr();
+            const inner = buildReportHTML(d);
+            const fullDoc = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Daily Report ${d}</title>
+      <style>
+        body{font-family:system-ui,sans-serif;max-width:650px;margin:20px auto;padding:16px;color:#0f172a;}
+        h2{text-align:center;color:#1e3a8a;margin-bottom:4px;}
+        .sub{text-align:center;color:#64748b;font-size:13px;margin-bottom:16px;}
+        .tx-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #e2e8f0;}
+        .text-red{color:#dc2626;} .text-green{color:#059669;} .text-blue{color:#2563eb;} .text-amber{color:#d97706;}
+        @media print { .no-print { display:none; } }
+      </style></head><body>
+      <h2>${esc(state.shopName)}</h2>
+      <div class="sub">Mobile: +91 ${esc(state.shopPhone)} | Daily Closing & Dues Report (${d})</div>
+      <div class="no-print" style="text-align:center;margin-bottom:14px;">
+        <button onclick="window.print()" style="padding:9px 18px;background:#1e3a8a;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;">🖨️ Print / Save as PDF</button>
+      </div>
+      ${inner}
+      </body></html>`;
+            const blob = new Blob([fullDoc], { type: "text/html;charset=utf-8;" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = `Daily_Report_${d}.html`;
+            a.click();
+            showToast("Daily Report downloaded!");
+        }
+
+        // Initialize Dates & Session
+        document.getElementById("salesDateFilter").value = todayStr();
+        document.getElementById("reportDateInput").value = todayStr();
+        initApp();
+    </script>
+</body>
+
+</html>
